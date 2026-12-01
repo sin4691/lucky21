@@ -24,7 +24,7 @@
 - `js/i18n/<lang>.js`에 모든 키가 있다. 키를 추가할 때는 7개 파일 모두에 넣고 `node tools/check-i18n.mjs`로 확인.
 
 ## 테스트·검사
-- `npx playwright test` (데스크톱 + 모바일, `tools/serve.mjs`가 4173 포트로 자동 실행). 현재 34개 통과, 3개는 모바일 전용이라 건너뜀.
+- `npx playwright test` (데스크톱 + 모바일, `tools/serve.mjs`가 4173 포트로 자동 실행). 현재 35개 통과, 4개는 모바일 전용이라 건너뜀.
 - `node tools/check-i18n.mjs`, `node tools/check-xml.mjs` (안드로이드 XML 주석에 `--` 금지 — 빌드가 깨진 적 있음)
 - 봇: `BOT_PORT=4190 node tools/bot/soak.mjs 20 [--rich] [--seed=N]` — 자동으로 여러 판을 돌려 골드 음수·멈춤을 잡는다.
 - CI: `.github/workflows/ci.yml` (검사 → 테스트 → Pages 배포), `release-android.yml` (태그 `v1.2.3` → 서명 번들 → Play 내부 테스트). 출시 워크플로는 GitHub Secrets 5개가 아직 없어서 미검증.
@@ -41,7 +41,7 @@
 - 재윤이 할 일: 비공개 테스트 국가에서 대한민국 빼기, AdMob 테스트 기기 등록·유럽 규정 메시지, `sin4691.github.io` 저장소 루트에 `app-ads.txt` (`google.com, pub-2715211431526967, DIRECT, f08c47fec0942fa0`), 스토어 웹사이트 칸을 `https://sin4691.github.io`로.
 
 ## 남은 아이디어 / 대기 중인 질문
-- 상점(68%)·카드 고르기(69%)·덱 보기(71%)·덱 선택(77%) 창도 폰에서 비율로 줄어 글씨가 작다. 줄이지 않고 스크롤로 바꿀지 재윤의 답을 기다리는 중.
+- 폰에서 상점(`.shopv`)·카드 고르기(`.picker`)·덱 보기(`.deckv`)도 줄이지 않고 스크롤로 바꿈 (2026-12-01). 덱 선택(`.decksel`, 77%)은 아직 비율 축소. 카드 고르기의 확인 버튼을 화면 아래에 붙일지(규칙 창처럼)는 재윤에게 물어보는 중.
 - Play 게임즈 업적(게임 내 업적 7개)·일일 도전 순위표 연결은 재윤이 콘솔에서 ID를 만들어 주면 가능.
 - 포트폴리오: Canva "포트폴리오 - LUCKY 21 페이지 (추가용)" 4장 (페이지 번호는 템플릿 잔재).
 - 자료: `docs/testing/`(테스터 모집·피드백), `docs/store/`(7개 언어 스토어 문구), `docs/media/`(영상·GIF).

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { boot } from './helpers.mjs';
+import { boot, startAt } from './helpers.mjs';
 
 async function setup(page) {
   await boot(page);
@@ -38,4 +38,27 @@ test('터치 화면에는 ESC·H/S/D 안내가 없고, PC에는 있다 @mobile',
   await page.evaluate(() => document.querySelector('#side').classList.add('menu'));
   await expect(page.locator('#btnPause .kbd-only')).toBeVisible({ visible: !touch });
   expect(await page.evaluate(() => getComputedStyle(document.querySelector('#charmBar .charm')).getPropertyValue('touch-action'))).toBe('none');
+});
+
+// 상점·카드 고르기·덱 보기는 폰에서 비율로 줄이지 않고 원래 글씨 크기로 스크롤한다
+test('폰: 상점·카드 고르기·덱 보기 창은 줄이지 않고 스크롤 @mobile', async ({ page }, info) => {
+  test.skip(info.project.name !== 'mobile', '폰 전용');
+  await boot(page);
+  await startAt(page, 2);
+  const zoomOf = () => page.evaluate(() => { const p = document.querySelector('#overlay .panel'); return [p.dataset.kind, p.style.zoom, p.scrollHeight > p.clientHeight]; });
+  await page.evaluate(() => { closePanel(); S.busy = false; S.gold = 99; openShop(); });
+  await page.waitForTimeout(50);
+  if (process.env.SHOTS) await page.screenshot({ path: '/tmp/shot-shop.png' });
+  expect(await zoomOf()).toEqual(['shopv', '', true]);
+  await page.evaluate(() => openDeckView(renderShop));
+  await page.waitForTimeout(50);
+  if (process.env.SHOTS) await page.screenshot({ path: '/tmp/shot-deck.png' });
+  expect((await zoomOf()).slice(0, 2)).toEqual(['deckv', '']);
+  await page.evaluate(() => openMultiPicker('test', 'hint', 2, 'OK', () => {}));
+  await page.waitForTimeout(50);
+  if (process.env.SHOTS) await page.screenshot({ path: '/tmp/shot-multi.png' });
+  expect((await zoomOf()).slice(0, 2)).toEqual(['picker', '']);
+  await page.evaluate(() => openPicker('test', 'hint', () => {}));
+  await page.waitForTimeout(50);
+  expect((await zoomOf()).slice(0, 2)).toEqual(['picker', '']);
 });

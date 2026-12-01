@@ -22,8 +22,9 @@ function fitPanel(){
   const maxW=parseFloat(getComputedStyle(p).maxWidth)||availW;
   let h=p.scrollHeight;
   if(h<=availH){p.style.maxHeight='';return;}
-  // 글 읽는 창(규칙·도감)은 폰에서 줄이지 않고 스크롤한다. 줄이면 글씨가 9~10px까지 작아진다
-  if(innerWidth<820&&p.matches('.rulesp,.collection')){p.style.maxHeight='';return;}
+  // 글 읽는 창(규칙·도감)과 상점·카드 고르기·덱 보기는 폰에서 줄이지 않고 스크롤한다.
+  // 줄이면 글씨가 9~10px까지 작아진다
+  if(innerWidth<820&&p.matches('.rulesp,.collection,.shopv,.picker,.deckv')){p.style.maxHeight='';return;}
   // 폴드 커버처럼 아주 좁은 폰은 글자가 읽히도록 덜 줄인다
   const MIN=innerWidth>=820&&innerHeight>=520?.62:innerWidth<340?.62:.5;
   let k=Math.max(MIN,availH/h);

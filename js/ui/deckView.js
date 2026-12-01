@@ -36,7 +36,7 @@ function openMultiPicker(title,hint,max,okLabel,onConfirm){
 }
 function openPicker(title,hint,onPick){
   openPanel(`<div class="sub">MY DECK</div><h2>${title}</h2><p>${hint}</p><div class="k">${deckSummary()}</div><div id="gridHost"></div>
-    <div class="actions"><button class="btn small teal" id="pickCancel">${t('ui.cancel')}</button></div>`);
+    <div class="actions"><button class="btn small teal" id="pickCancel">${t('ui.cancel')}</button></div>`,'picker');
   $('#gridHost').appendChild(deckGrid(S.myDeck,{pick:onPick}));
   $('#pickCancel').onclick=()=>{sfx.click();hideTip();renderShop();};
 }
@@ -45,7 +45,7 @@ function openDeckView(back){
   const inStage=S.draw.length+S.discard.length+S.player.length>0&&!back;
   openPanel(`<div class="sub">MY DECK</div><h2>${t('ui.myDeck')}</h2><div class="k">${deckSummary()}</div>
     ${inStage?`<p style="font-size:12.5px">${t('ui.deckFaded')}</p>`:''}
-    <div id="gridHost"></div><div class="actions"><button class="btn small" id="deckClose">${t('ui.close')}</button></div>`);
+    <div id="gridHost"></div><div class="actions"><button class="btn small" id="deckClose">${t('ui.close')}</button></div>`,'deckv');
   $('#gridHost').appendChild(deckGrid(S.myDeck,{dim:inStage?(c=>!inDraw.has(c.id)):null}));
   $('#deckClose').onclick=()=>{sfx.click();hideTip();if(back)back();else closePanel();};
 }
