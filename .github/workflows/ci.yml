@@ -82,12 +82,12 @@ jobs:
           distribution: temurin
           java-version: 21
           cache: gradle
-      - uses: android-actions/setup-android@v3
       - name: 웹 번들 → 안드로이드 프로젝트
         working-directory: app
         run: |
           npm ci
           npm run sync
+      # 러너에 안드로이드 SDK가 이미 깔려 있다 (ANDROID_HOME). setup-android 액션은 sdkmanager 오류로 실패해서 뺐다
       - name: 테스트용 APK 빌드
         working-directory: app/android
         run: |
