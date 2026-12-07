@@ -27,7 +27,7 @@
 - `npx playwright test` (데스크톱 + 모바일, `tools/serve.mjs`가 4173 포트로 자동 실행). 현재 35개 통과, 4개는 모바일 전용이라 건너뜀.
 - `node tools/check-i18n.mjs`, `node tools/check-xml.mjs` (안드로이드 XML 주석에 `--` 금지 — 빌드가 깨진 적 있음)
 - 봇: `BOT_PORT=4190 node tools/bot/soak.mjs 20 [--rich] [--seed=N]` — 자동으로 여러 판을 돌려 골드 음수·멈춤을 잡는다.
-- CI: `.github/workflows/ci.yml` (검사 → 테스트 → Pages 배포), `release-android.yml` (태그 `v1.2.3` → 서명 번들 → Play 내부 테스트). 출시 워크플로는 GitHub Secrets 5개가 아직 없어서 미검증.
+- CI: `.github/workflows/ci.yml` (검사 → 테스트 → Pages 배포), `release-android.yml` (태그 `v1.2.3` → 서명 번들 → Play 내부 테스트). main에 푸시하면 `android-apk` 잡이 테스트용 디버그 APK를 만든다(Actions → Artifacts `lucky21-test-apk`). 출시 워크플로는 서비스 계정 시크릿이 없으면 Play 업로드를 건너뛰고 .aab만 Artifacts에 남긴다. 키스토어 시크릿 4개는 재윤이 넣어야 함.
 
 ## 안드로이드
 - 수정 후: `cd app && npm run sync` (웹 파일을 앱으로 복사). 재윤은 PC에서 `git pull` → `npm run sync` → Android Studio에서 빌드.

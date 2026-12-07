@@ -10,6 +10,9 @@ jobs:
   release:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    env:
+      # 서비스 계정을 아직 안 넣었으면 업로드는 건너뛰고 .aab만 만들어 둔다 (Artifacts에서 받아 Play Console에 직접 올리기)
+      HAS_PLAY: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON != '' }}
     steps:
       - uses: actions/checkout@v5
 
@@ -73,6 +76,7 @@ jobs:
           retention-days: 30
 
       - name: 플레이 콘솔 내부 테스트에 업로드
+        if: env.HAS_PLAY == 'true'
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
