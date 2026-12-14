@@ -33,7 +33,10 @@ async function startHand(){
   await tutStep('play',[
     {target:['#pHand','#bustP'],title:t('tut.goalT'),html:t('tut.goal')},
     {target:['#dHand','#dTot'],title:t('tut.dealerT'),html:t('tut.dealer')},
-    {target:'#controls',title:t('tut.ctrlT'),html:t('tut.ctrl')},
+    // 버튼마다 하나씩 짚어 준다
+    {target:'#btnHit',title:t('tut.hitT'),html:t('tut.hit')},
+    {target:'#btnStand',title:t('tut.standT'),html:t('tut.stand')},
+    {target:'#btnDouble',title:t('tut.doubleT'),html:t('tut.double')},
   ]);
 }
 async function onHit(){
